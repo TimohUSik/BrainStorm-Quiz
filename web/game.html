@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description"
+        content="BrainStorm - интеллектуальная викторина с красивым Aurora-дизайном. Проверь свои знания!" />
+    <title>⚡ BrainStorm - Викторина</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a1a' width='100' height='100' rx='20'/><text x='50' y='65' font-size='50' text-anchor='middle'>⚡</text></svg>" />
+    <link rel="stylesheet" href="game.css" />
+</head>
+
+<body>
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+    </div>
+
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <div class="app">
+        <header class="header">
+            <div class="brand">⚡ BrainStorm</div>
+
+            <div class="controls">
+                <label class="ctrl">
+                    <span>Сложность:</span>
+                    <select id="difficulty">
+                        <option value="easy">🟢 Лёгкая</option>
+                        <option value="normal" selected>🔵 Нормальная</option>
+                        <option value="hard">🟠 Сложная</option>
+                        <option value="insane">🔴 Невозможно</option>
+                    </select>
+                </label>
+
+                <label class="ctrl">
+                    <span>Ник:</span>
+                    <input id="nickname" placeholder="Player" value="Player" />
+                </label>
+
+                <button id="start" class="btn primary" type="button">🚀 Старт</button>
+                <button id="restart" class="btn" type="button">🔄 Рестарт</button>
+                <button id="leaders" class="btn" type="button">🏆 Лидеры</button>
+                <a href="stats.html" class="btn" title="Статистика">📊</a>
+                <button id="soundToggle" class="sound-toggle active" type="button" title="Звук">🔊</button>
+            </div>
+        </header>
+
+        <div class="hud">
+            <div class="hud-item">
+                <div class="hud-label">Очки</div>
+                <div class="hud-value" id="score">0</div>
+            </div>
+
+            <div class="timer-ring" id="timerRing">
+                <svg viewBox="0 0 100 100">
+                    <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="timer-progress" id="timerProgress" cx="50" cy="50" r="45"></circle>
+                </svg>
+                <div class="timer-text" id="time">0</div>
+            </div>
+
+            <div class="hud-item">
+                <div class="hud-label">Вопрос</div>
+                <div class="hud-value"><span id="idx">0</span>/<span id="total">0</span></div>
+            </div>
+        </div>
+
+        <main class="main">
+            <div class="question-card" id="questionCard">
+                <div class="question-text" id="questionText">Нажми 🚀 Старт чтобы начать!</div>
+            </div>
+
+            <div class="options-grid" id="optionsGrid">
+                <!-- Options will be dynamically inserted -->
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </main>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">🏆 Таблица лидеров</div>
+                <button class="btn-close" id="closeModal" type="button">✕</button>
+            </div>
+            <div class="modal-hint">Результаты сохраняются в этом браузере</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ник</th>
+                        <th>Сложность</th>
+                        <th>Очки</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody id="leadersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script src="game.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('⚡ Service Worker registered:', reg.scope))
+                    .catch(err => console.warn('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

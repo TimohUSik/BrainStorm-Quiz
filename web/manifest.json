@@ -1,0 +1,38 @@
+{
+  "name": "BrainStorm Quiz",
+  "short_name": "BrainStorm",
+  "description": "Интеллектуальная викторина с красивым Aurora-дизайном",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#00ff87",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a1a' width='100' height='100' rx='20'/><text x='50' y='65' font-size='50' text-anchor='middle'>⚡</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "education", "entertainment"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Играть",
+      "url": "/",
+      "description": "Начать игру"
+    },
+    {
+      "name": "Админ-панель",
+      "url": "/admin.html",
+      "description": "Управление вопросами"
+    },
+    {
+      "name": "Статистика",
+      "url": "/stats.html",
+      "description": "Просмотр статистики"
+    }
+  ]
+}

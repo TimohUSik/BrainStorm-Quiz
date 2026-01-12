@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>⚡ BrainStorm Admin</title>
+    <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="app auth-needed" id="app">
+        <header class="header">
+            <div>
+                <div class="title">⚡ BrainStorm Admin</div>
+                <div class="subtitle">Управление вопросами викторины</div>
+            </div>
+            <div class="header-right">
+                <span class="pill" id="authBadge">🔒 Не авторизован</span>
+                <button class="btn danger" id="logoutBtn" type="button">Выйти</button>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- FORM PANEL -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">📝 Форма вопроса</div>
+                        <div class="panel-hint">Варианты ответов разделяйте через ";" или новую строку</div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <label class="field">
+                        <div class="label">ID (для редактирования)</div>
+                        <input id="id" type="number" min="1" class="input" placeholder="Авто" />
+                    </label>
+
+                    <div class="row-btns">
+                        <button class="btn" id="loadBtn" type="button">📥 Загрузить</button>
+                        <button class="btn" id="clearBtn" type="button">🧹 Очистить</button>
+                    </div>
+
+                    <label class="field span2">
+                        <div class="label">Текст вопроса</div>
+                        <input id="question" type="text" class="input" placeholder="Введите текст вопроса..." />
+                    </label>
+
+                    <label class="field span2">
+                        <div class="label">Варианты ответов</div>
+                        <textarea id="options" class="textarea"
+                            placeholder="Вариант 1&#10;Вариант 2&#10;Вариант 3&#10;Вариант 4"></textarea>
+                    </label>
+
+                    <label class="field">
+                        <div class="label">Правильный ответ (1-N)</div>
+                        <input id="correctAnswer" type="number" min="1" value="1" class="input" />
+                    </label>
+
+                    <label class="field">
+                        <div class="label">Сложность</div>
+                        <select id="difficulty" class="select">
+                            <option value="easy">🟢 Лёгкая</option>
+                            <option value="normal" selected>🔵 Нормальная</option>
+                            <option value="hard">🟠 Сложная</option>
+                            <option value="insane">🔴 Невозможно</option>
+                        </select>
+                    </label>
+
+                    <label class="field span2">
+                        <div class="label">Категория (опционально)</div>
+                        <input id="category" type="text" class="input"
+                            placeholder="Например: История, Наука, Спорт..." />
+                    </label>
+
+                    <div class="row-btns span2">
+                        <button class="btn primary" id="createBtn" type="button">✨ Создать</button>
+                        <button class="btn" id="updateBtn" type="button">💾 Обновить</button>
+                        <button class="btn danger" id="deleteBtn" type="button">🗑️ Удалить</button>
+                    </div>
+                </div>
+
+                <div class="status-row">
+                    <button class="btn ghost" id="refreshBtn" type="button">🔄 Обновить список</button>
+                    <div class="status" id="status"></div>
+                </div>
+            </section>
+
+            <!-- LIST PANEL -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">📋 Список вопросов</div>
+                        <div class="panel-hint">Клик по строке заполнит форму</div>
+                    </div>
+                </div>
+
+                <div class="search-row">
+                    <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск вопросов..." />
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width:60px;">ID</th>
+                                <th>Вопрос</th>
+                                <th style="width:120px;">Сложность</th>
+                                <th style="width:80px;">Ответ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VISITORS PANEL -->
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">👥 Журнал посещений</div>
+                        <div class="panel-hint">Последние посетители сайта</div>
+                    </div>
+                    <button class="btn ghost" id="refreshVisitors" type="button">🔄 Обновить</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width:150px;">Время</th>
+                                <th style="width:120px;">IP</th>
+                                <th style="width:120px;">Страница</th>
+                                <th>Браузер</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visitorsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- LOGIN OVERLAY -->
+        <div class="overlay">
+            <div class="login">
+                <div class="login-title">🔐 Вход в админку</div>
+                <div class="login-text">Введите пароль администратора для управления вопросами</div>
+
+                <label class="field" style="margin-top: 24px;">
+                    <div class="label">Пароль</div>
+                    <input id="adminPassword" type="password" class="input" placeholder="••••••••" />
+                </label>
+
+                <div class="login-actions">
+                    <button class="btn primary" id="loginBtn" type="button">🚀 Войти</button>
+                    <div class="login-status" id="loginStatus"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

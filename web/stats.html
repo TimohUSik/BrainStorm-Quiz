@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Статистика игрока BrainStorm Quiz">
+    <meta name="theme-color" content="#00ff87">
+    <title>Статистика | BrainStorm Quiz</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stats.css">
+</head>
+
+<body>
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+    </div>
+    <div class="stars" id="stars"></div>
+
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <span class="brand">📊 Статистика</span>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">🎮 Игра</a>
+                <a href="/admin.html" class="nav-link">⚙️ Админ</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-value" id="totalGames">0</div>
+                    <div class="stat-label">Всего игр</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="totalCorrect">0</div>
+                    <div class="stat-label">Правильных ответов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">Точность</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="bestScore">0</div>
+                    <div class="stat-label">Лучший результат</div>
+                </div>
+            </section>
+
+            <!-- Progress Chart -->
+            <section class="chart-section glass-card">
+                <h2 class="section-title">📈 Прогресс по играм</h2>
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                    <div class="chart-empty" id="chartEmpty">
+                        <span class="empty-icon">📊</span>
+                        <p>Сыграйте несколько игр, чтобы увидеть прогресс</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Difficulty Stats -->
+            <section class="difficulty-section glass-card">
+                <h2 class="section-title">🎚️ Статистика по сложности</h2>
+                <div class="difficulty-grid">
+                    <div class="difficulty-item" data-difficulty="easy">
+                        <div class="difficulty-header">
+                            <span class="difficulty-name">🟢 Лёгкий</span>
+                            <span class="difficulty-percent" id="easyPercent">0%</span>
+                        </div>
+                        <div class="difficulty-bar">
+                            <div class="difficulty-fill" id="easyBar" style="width: 0%"></div>
+                        </div>
+                        <div class="difficulty-stats">
+                            <span id="easyCorrect">0</span> / <span id="easyTotal">0</span>
+                        </div>
+                    </div>
+                    <div class="difficulty-item" data-difficulty="normal">
+                        <div class="difficulty-header">
+                            <span class="difficulty-name">🟡 Нормальный</span>
+                            <span class="difficulty-percent" id="normalPercent">0%</span>
+                        </div>
+                        <div class="difficulty-bar">
+                            <div class="difficulty-fill" id="normalBar" style="width: 0%"></div>
+                        </div>
+                        <div class="difficulty-stats">
+                            <span id="normalCorrect">0</span> / <span id="normalTotal">0</span>
+                        </div>
+                    </div>
+                    <div class="difficulty-item" data-difficulty="hard">
+                        <div class="difficulty-header">
+                            <span class="difficulty-name">🟠 Сложный</span>
+                            <span class="difficulty-percent" id="hardPercent">0%</span>
+                        </div>
+                        <div class="difficulty-bar">
+                            <div class="difficulty-fill" id="hardBar" style="width: 0%"></div>
+                        </div>
+                        <div class="difficulty-stats">
+                            <span id="hardCorrect">0</span> / <span id="hardTotal">0</span>
+                        </div>
+                    </div>
+                    <div class="difficulty-item" data-difficulty="insane">
+                        <div class="difficulty-header">
+                            <span class="difficulty-name">🔴 Безумный</span>
+                            <span class="difficulty-percent" id="insanePercent">0%</span>
+                        </div>
+                        <div class="difficulty-bar">
+                            <div class="difficulty-fill" id="insaneBar" style="width: 0%"></div>
+                        </div>
+                        <div class="difficulty-stats">
+                            <span id="insaneCorrect">0</span> / <span id="insaneTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Games -->
+            <section class="history-section glass-card">
+                <div class="section-header">
+                    <h2 class="section-title">🕐 История игр</h2>
+                    <button class="btn btn-danger" id="clearStats">🗑️ Очистить</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty" id="historyEmpty">
+                        <span class="empty-icon">🎮</span>
+                        <p>История игр пуста</p>
+                        <a href="/" class="btn primary">Начать игру</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚡ BrainStorm Quiz — Производственная практика ПМ.01</p>
+        </footer>
+    </div>
+
+    <script src="stats.js"></script>
+</body>
+
+</html>
