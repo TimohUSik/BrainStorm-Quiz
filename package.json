@@ -1,0 +1,10 @@
+{
+    "name": "brainstorm-quiz-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "cd server && npm run dev",
+        "start": "cd server && npm start",
+        "test": "node tests/categories.test.js"
+    }
+}

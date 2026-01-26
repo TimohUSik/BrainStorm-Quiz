@@ -22,6 +22,7 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
 
 const DB_PATH = path.join(__dirname, "questions.json");
 const VISITORS_PATH = path.join(__dirname, "visitors.json");
+const HISTORY_PATH = path.join(__dirname, "history.json");
 
 function writeDb(items) {
     fs.writeFileSync(DB_PATH, JSON.stringify(items, null, 2), "utf-8");
@@ -138,6 +139,12 @@ app.get("/api/visitors", requireAdmin, (req, res) => {
 // Public read
 app.get("/api/questions", (req, res) => res.json(readDb()));
 
+app.get("/api/categories", (req, res) => {
+    const items = readDb();
+    const categories = [...new Set(items.map(i => i.category).filter(c => c))];
+    res.json(categories.sort());
+});
+
 app.get("/api/questions/:id", (req, res) => {
     const id = Number(req.params.id);
     const items = readDb();
@@ -192,7 +199,43 @@ app.delete("/api/questions/:id", requireAdmin, (req, res) => {
     const filtered = items.filter((x) => x.id !== id);
     if (filtered.length === items.length) return res.status(404).json({ error: "Not found" });
     writeDb(filtered);
+    writeDb(filtered);
     res.status(204).send();
+});
+
+// ===== History Sync =====
+function readHistory() {
+    try {
+        if (!fs.existsSync(HISTORY_PATH)) return [];
+        const raw = fs.readFileSync(HISTORY_PATH, "utf-8").trim();
+        return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+        console.error("History file corrupted", e);
+        return [];
+    }
+}
+
+function writeHistory(data) {
+    // Limit history to last 1000 games to prevent infinite growth
+    const limited = data.slice(-1000);
+    fs.writeFileSync(HISTORY_PATH, JSON.stringify(limited, null, 2), "utf-8");
+}
+
+app.get("/api/history", (req, res) => {
+    res.json(readHistory());
+});
+
+app.post("/api/history", (req, res) => {
+    const entry = req.body;
+    if (!entry || typeof entry !== "object") return res.status(400).json({ error: "Invalid data" });
+
+    // Add server timestamp just in case
+    if (!entry.date) entry.date = new Date().toISOString();
+
+    const list = readHistory();
+    list.push(entry);
+    writeHistory(list);
+    res.json({ success: true, count: list.length });
 });
 
 app.use((err, req, res, next) => {

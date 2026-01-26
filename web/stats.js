@@ -132,6 +132,21 @@ class StatsManager {
         localStorage.removeItem(STORAGE_KEYS.GAME_HISTORY);
         localStorage.removeItem(STORAGE_KEYS.STATS);
     }
+
+    async loadFromServer() {
+        try {
+            const r = await fetch("/api/history");
+            const data = await r.json();
+            if (Array.isArray(data)) {
+                this.history = data;
+                this.stats = this.calculateStats();
+                // Cache to local storage
+                setStorage(STORAGE_KEYS.GAME_HISTORY, data);
+            }
+        } catch (e) {
+            console.error("Failed to load server history", e);
+        }
+    }
 }
 
 // ============================================================
@@ -488,6 +503,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderer.render();
     setupEventListeners(manager, renderer);
+
+    // Load from server and re-render
+    manager.loadFromServer().then(() => renderer.render());
 
     console.log('📊 BrainStorm Stats loaded');
 });

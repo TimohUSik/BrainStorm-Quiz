@@ -6,48 +6,48 @@
     "question": "Столица Франции?",
     "options": [
       "Берлин",
+      "Мадрид",
       "Париж",
-      "Рим",
-      "Мадрид"
+      "Рим"
     ],
-    "answerIndex": 1
+    "answerIndex": 2
   },
   {
     "id": 2,
     "difficulty": "easy",
-    "category": "geography",
-    "question": "Столица Германии?",
+    "category": "general",
+    "question": "Сколько месяцев в году?",
     "options": [
-      "Берлин",
-      "Мюнхен",
-      "Гамбург",
-      "Кёльн"
+      "10",
+      "12",
+      "13",
+      "24"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 3,
     "difficulty": "easy",
-    "category": "geography",
-    "question": "Столица Италии?",
+    "category": "science",
+    "question": "Какую планету называют Красной?",
     "options": [
-      "Рим",
-      "Милан",
-      "Неаполь",
-      "Турин"
+      "Венера",
+      "Марс",
+      "Юпитер",
+      "Сатурн"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 4,
     "difficulty": "easy",
-    "category": "geography",
-    "question": "Столица Испании?",
+    "category": "math",
+    "question": "Сколько сантиметров в одном метре?",
     "options": [
-      "Барселона",
-      "Мадрид",
-      "Валенсия",
-      "Севилья"
+      "10",
+      "100",
+      "1000",
+      "10000"
     ],
     "answerIndex": 1
   },
@@ -55,423 +55,189 @@
     "id": 5,
     "difficulty": "easy",
     "category": "geography",
-    "question": "Столица Японии?",
+    "question": "Какой материк самый большой?",
     "options": [
-      "Осака",
-      "Токио",
-      "Киото",
-      "Нагоя"
+      "Африка",
+      "Евразия",
+      "Северная Америка",
+      "Антарктида"
     ],
     "answerIndex": 1
   },
   {
     "id": 6,
     "difficulty": "easy",
-    "category": "general",
-    "question": "Сколько дней в неделе?",
+    "category": "games",
+    "question": "Кто главный герой в Super Mario?",
     "options": [
-      "5",
-      "6",
-      "7",
-      "8"
+      "Луиджи",
+      "Пич",
+      "Марио",
+      "Тоад"
     ],
     "answerIndex": 2
   },
   {
     "id": 7,
     "difficulty": "easy",
-    "category": "general",
-    "question": "Сколько минут в одном часе?",
+    "category": "movies",
+    "question": "Как звали 'мальчика, который выжил' в книгах Роулинг?",
     "options": [
-      "30",
-      "45",
-      "60",
-      "90"
+      "Рон Уизли",
+      "Гарри Поттер",
+      "Драко Малфой",
+      "Невилл Долгопупс"
     ],
-    "answerIndex": 2
+    "answerIndex": 1
   },
   {
     "id": 8,
     "difficulty": "easy",
-    "category": "general",
-    "question": "Сколько секунд в минуте?",
+    "category": "music",
+    "question": "Сколько струн у скрипки (обычно)?",
     "options": [
-      "30",
-      "45",
-      "60",
-      "90"
+      "4",
+      "6",
+      "3",
+      "5"
     ],
-    "answerIndex": 2
+    "answerIndex": 0
   },
   {
     "id": 9,
     "difficulty": "easy",
-    "category": "general",
-    "question": "Сколько цветов в радуге (классически)?",
+    "category": "it",
+    "question": "Какое устройство используется для ввода текста?",
     "options": [
-      "5",
-      "6",
-      "7",
-      "8"
+      "Монитор",
+      "Колонки",
+      "Клавиатура",
+      "Принтер"
     ],
     "answerIndex": 2
   },
   {
     "id": 10,
     "difficulty": "easy",
-    "category": "general",
-    "question": "Какой газ нужен человеку для дыхания?",
+    "category": "space",
+    "question": "Какая звезда является ближайшей к Земле?",
     "options": [
-      "Азот",
-      "Кислород",
-      "Углекислый газ",
-      "Водород"
+      "Сириус",
+      "Солнце",
+      "Полярная",
+      "Вега"
     ],
     "answerIndex": 1
   },
   {
     "id": 11,
     "difficulty": "easy",
-    "category": "it",
-    "question": "HTML — это…",
+    "category": "science",
+    "question": "Чем мы дышим?",
     "options": [
-      "Язык разметки",
-      "СУБД",
-      "ОС",
-      "Браузер"
+      "Водой",
+      "Воздухом",
+      "Песком",
+      "Огнем"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 12,
     "difficulty": "easy",
-    "category": "it",
-    "question": "CSS — это…",
+    "category": "art",
+    "question": "Какой цвет получается, если смешать красный и белый?",
     "options": [
-      "Стили для веба",
-      "Протокол",
-      "СУБД",
-      "Формат видео"
+      "Розовый",
+      "Черный",
+      "Синий",
+      "Зеленый"
     ],
     "answerIndex": 0
   },
   {
     "id": 13,
-    "difficulty": "easy",
-    "category": "it",
-    "question": "JSON — это…",
+    "difficulty": "normal",
+    "category": "geography",
+    "question": "Столица Японии?",
     "options": [
-      "Формат данных",
-      "Процессор",
-      "ОС",
-      "Браузер"
+      "Сеул",
+      "Пекин",
+      "Токио",
+      "Бангкок"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 14,
-    "difficulty": "easy",
-    "category": "it",
-    "question": "HTTP — это…",
+    "difficulty": "normal",
+    "category": "science",
+    "question": "Формула воды?",
     "options": [
-      "Протокол",
-      "Язык",
-      "СУБД",
-      "Видеокарта"
+      "CO2",
+      "H2O",
+      "O2",
+      "NaCl"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 15,
-    "difficulty": "easy",
-    "category": "it",
-    "question": "Какой язык использует Flutter?",
+    "difficulty": "normal",
+    "category": "history",
+    "question": "Кто был первым человеком в космосе?",
     "options": [
-      "Java",
-      "Dart",
-      "C#",
-      "Swift"
+      "Нил Армстронг",
+      "Юрий Гагарин",
+      "Алексей Леонов",
+      "Базз Олдрин"
     ],
     "answerIndex": 1
   },
   {
     "id": 16,
-    "difficulty": "easy",
-    "category": "sport",
-    "question": "Шайба используется в…",
+    "difficulty": "normal",
+    "category": "games",
+    "question": "В какой игре есть криперы?",
     "options": [
-      "Футбол",
-      "Хоккей",
-      "Теннис",
-      "Баскетбол"
+      "Terraria",
+      "Fortnite",
+      "Minecraft",
+      "Roblox"
     ],
-    "answerIndex": 1
+    "answerIndex": 2
   },
   {
     "id": 17,
-    "difficulty": "easy",
-    "category": "sport",
-    "question": "Сколько игроков в футбольной команде на поле?",
+    "difficulty": "normal",
+    "category": "it",
+    "question": "Что такое RAM?",
     "options": [
-      "9",
-      "10",
-      "11",
-      "12"
+      "Жесткий диск",
+      "Процессор",
+      "Оперативная память",
+      "Видеокарта"
     ],
     "answerIndex": 2
   },
   {
     "id": 18,
-    "difficulty": "easy",
-    "category": "sport",
-    "question": "Ракетка и корт — это…",
+    "difficulty": "normal",
+    "category": "movies",
+    "question": "Кто режиссер фильма 'Титаник'?",
     "options": [
-      "Теннис",
-      "Бокс",
-      "Хоккей",
-      "Плавание"
+      "Стивен Спилберг",
+      "Джеймс Кэмерон",
+      "Кристофер Нолан",
+      "Джордж Лукас"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 19,
-    "difficulty": "easy",
-    "category": "sport",
-    "question": "Корзина и мяч — это…",
-    "options": [
-      "Баскетбол",
-      "Футбол",
-      "Хоккей",
-      "Бокс"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 20,
-    "difficulty": "easy",
-    "category": "sport",
-    "question": "Шахматы — это…",
-    "options": [
-      "Настольная игра",
-      "Прыжки",
-      "Командный вид спорта",
-      "Гонка"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 21,
-    "difficulty": "easy",
-    "category": "music",
-    "question": "Инструмент с клавишами?",
-    "options": [
-      "Скрипка",
-      "Пианино",
-      "Флейта",
-      "Барабан"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 22,
-    "difficulty": "easy",
-    "category": "music",
-    "question": "Классическая гитара обычно имеет струн:",
-    "options": [
-      "4",
-      "5",
-      "6",
-      "7"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 23,
-    "difficulty": "easy",
-    "category": "movies",
-    "question": "Фильм про Пандору (синие персонажи)?",
-    "options": [
-      "Аватар",
-      "Титаник",
-      "Матрица",
-      "Интерстеллар"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 24,
-    "difficulty": "easy",
-    "category": "culture",
-    "question": "Автор «Война и мир»?",
-    "options": [
-      "Толстой",
-      "Пушкин",
-      "Чехов",
-      "Гоголь"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 25,
-    "difficulty": "easy",
-    "category": "history",
-    "question": "Первый человек в космосе?",
-    "options": [
-      "Юрий Гагарин",
-      "Нил Армстронг",
-      "Алан Шепард",
-      "Герман Титов"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 26,
-    "difficulty": "easy",
-    "category": "science",
-    "question": "Прибор для измерения температуры?",
-    "options": [
-      "Барометр",
-      "Термометр",
-      "Компас",
-      "Спидометр"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 27,
-    "difficulty": "easy",
-    "category": "science",
-    "question": "Планета ближе всего к Солнцу?",
-    "options": [
-      "Венера",
-      "Меркурий",
-      "Земля",
-      "Марс"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 28,
-    "difficulty": "easy",
-    "category": "science",
-    "question": "Самая большая планета Солнечной системы?",
-    "options": [
-      "Марс",
-      "Юпитер",
-      "Сатурн",
-      "Венера"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 29,
-    "difficulty": "easy",
-    "category": "general",
-    "question": "Какое животное самое быстрое на суше?",
-    "options": [
-      "Лев",
-      "Гепард",
-      "Тигр",
-      "Волк"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 30,
-    "difficulty": "easy",
-    "category": "general",
-    "question": "Какая валюта в США?",
-    "options": [
-      "Евро",
-      "Доллар",
-      "Иена",
-      "Фунт"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 31,
-    "difficulty": "easy",
-    "category": "language",
-    "question": "Язык разметки веб-страниц?",
-    "options": [
-      "HTML",
-      "SQL",
-      "Python",
-      "C++"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 32,
-    "difficulty": "easy",
-    "category": "language",
-    "question": "Язык запросов к БД?",
-    "options": [
-      "SQL",
-      "CSS",
-      "PNG",
-      "HTTP"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 33,
-    "difficulty": "easy",
-    "category": "movies",
-    "question": "Фраза «Да пребудет с тобой Сила» относится к…",
-    "options": [
-      "Звёздные войны",
-      "Гарри Поттер",
-      "Терминатор",
-      "Дюна"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 34,
-    "difficulty": "easy",
-    "category": "geography",
-    "question": "Столица России?",
-    "options": [
-      "Москва",
-      "Казань",
-      "Сочи",
-      "Новосибирск"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 35,
-    "difficulty": "easy",
-    "category": "geography",
-    "question": "Столица Великобритании?",
-    "options": [
-      "Лондон",
-      "Дублин",
-      "Эдинбург",
-      "Кардифф"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 36,
-    "difficulty": "easy",
-    "category": "general",
-    "question": "Сколько сторон у треугольника?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 37,
-    "difficulty": "easy",
-    "category": "general",
-    "question": "Сколько месяцев в году?",
+    "difficulty": "normal",
+    "category": "math",
+    "question": "Квадратный корень из 144?",
     "options": [
       "10",
       "11",
@@ -481,496 +247,730 @@
     "answerIndex": 2
   },
   {
-    "id": 38,
-    "difficulty": "easy",
-    "category": "science",
-    "question": "В каком состоянии вода при 0°C (при нормальном давлении)?",
+    "id": 20,
+    "difficulty": "normal",
+    "category": "music",
+    "question": "Лидером какой группы был Фредди Меркьюри?",
     "options": [
-      "Кипит",
-      "Замерзает",
-      "Всегда газ",
-      "Всегда жидкость"
+      "The Beatles",
+      "Queen",
+      "AC/DC",
+      "Pink Floyd"
     ],
     "answerIndex": 1
   },
   {
-    "id": 39,
-    "difficulty": "easy",
-    "category": "it",
-    "question": "Какой статус означает «OK»?",
+    "id": 21,
+    "difficulty": "normal",
+    "category": "space",
+    "question": "Какая планета самая большая в Солнечной системе?",
     "options": [
-      "200",
-      "301",
-      "404",
-      "500"
+      "Сатурн",
+      "Юпитер",
+      "Нептун",
+      "Уран"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 22,
+    "difficulty": "normal",
+    "category": "general",
+    "question": "Сколько игроков в футбольной команде на поле?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "9"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 23,
+    "difficulty": "hard",
+    "category": "history",
+    "question": "В каком году закончилась Вторая мировая война?",
+    "options": [
+      "1941",
+      "1945",
+      "1950",
+      "1939"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 24,
+    "difficulty": "hard",
+    "category": "science",
+    "question": "Самый твердый минерал по шкале Мооса?",
+    "options": [
+      "Кварц",
+      "Топаз",
+      "Корунд",
+      "Алмаз"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": 25,
+    "difficulty": "hard",
+    "category": "geography",
+    "question": "Какое озеро самое глубокое в мире?",
+    "options": [
+      "Танганьика",
+      "Байкал",
+      "Верхнее",
+      "Виктория"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 26,
+    "difficulty": "hard",
+    "category": "it",
+    "question": "На каком порту обычно работает протокол SSH?",
+    "options": [
+      "80",
+      "443",
+      "22",
+      "21"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": 27,
+    "difficulty": "hard",
+    "category": "art",
+    "question": "Автор картины 'Крик'?",
+    "options": [
+      "Винсент Ван Гог",
+      "Эдвард Мунк",
+      "Пабло Пикассо",
+      "Сальвадор Дали"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 28,
+    "difficulty": "hard",
+    "category": "games",
+    "question": "Как звали главного героя Half-Life?",
+    "options": [
+      "Гордон Фримен",
+      "Айзек Кляйнер",
+      "Барни Калхаун",
+      "Илай Вэнс"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": 29,
+    "difficulty": "hard",
+    "category": "space",
+    "question": "Спутник какой планеты называется Титан?",
+    "options": [
+      "Юпитер",
+      "Сатурн",
+      "Уран",
+      "Нептун"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 30,
+    "difficulty": "hard",
+    "category": "movies",
+    "question": "Какой фильм получил первый 'Оскар' за лучший фильм?",
+    "options": [
+      "Унесённые ветром",
+      "Крылья",
+      "Гражданин Кейн",
+      "Метрополис"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 31,
+    "difficulty": "insane",
+    "category": "science",
+    "question": "Чему равна постоянная Планка (приблизительно)?",
+    "options": [
+      "3.14 x 10^-34",
+      "6.626 x 10^-34",
+      "9.81 x 10^-34",
+      "1.602 x 10^-19"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 32,
+    "difficulty": "insane",
+    "category": "history",
+    "question": "Кто был четвертым президентом США?",
+    "options": [
+      "Томас Джефферсон",
+      "Джон Адамс",
+      "Джеймс Мэдисон",
+      "Джеймс Монро"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": 33,
+    "difficulty": "insane",
+    "category": "geography",
+    "question": "Столица Буркина-Фасо?",
+    "options": [
+      "Бамако",
+      "Ниамей",
+      "Уагадугу",
+      "Дакар"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": 34,
+    "difficulty": "insane",
+    "category": "it",
+    "question": "В каком году был выпущен первый стандарт C++?",
+    "options": [
+      "1985",
+      "1998",
+      "2003",
+      "1990"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 35,
+    "difficulty": "insane",
+    "category": "math",
+    "question": "Чему равно число Эйлера (e) до 3 знака?",
+    "options": [
+      "2.718",
+      "2.178",
+      "3.141",
+      "1.618"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": 36,
+    "difficulty": "insane",
+    "category": "games",
+    "question": "Как называется вымышленный язык в The Sims?",
+    "options": [
+      "Simlish",
+      "Simspeak",
+      "Simonian",
+      "Gibberish"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": 37,
+    "difficulty": "insane",
+    "category": "music",
+    "question": "В каком году умер Курт Кобейн?",
+    "options": [
+      "1992",
+      "1994",
+      "1996",
+      "1993"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 38,
+    "difficulty": "insane",
+    "category": "art",
+    "question": "Сколько картин Ван Гог продал при жизни (документально подтверждено)?",
+    "options": [
+      "1",
+      "0",
+      "10",
+      "100"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": 39,
+    "difficulty": "normal",
+    "category": "it",
+    "question": "Что означает 'WWW'?",
+    "options": [
+      "World Wide Web",
+      "World Web Wares",
+      "Wide World Web",
+      "Web Wide World"
     ],
     "answerIndex": 0
   },
   {
     "id": 40,
-    "difficulty": "easy",
-    "category": "it",
-    "question": "Какой статус означает «Not Found»?",
+    "difficulty": "hard",
+    "category": "general",
+    "question": "Какой металл жидкий при комнатной температуре?",
     "options": [
-      "200",
-      "301",
-      "404",
-      "500"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 41,
-    "difficulty": "normal",
-    "category": "science",
-    "question": "Единица измерения силы тока?",
-    "options": [
-      "Вольт",
-      "Ом",
-      "Ампер",
-      "Ватт"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 42,
-    "difficulty": "normal",
-    "category": "science",
-    "question": "Единица измерения напряжения?",
-    "options": [
-      "Ампер",
-      "Вольт",
-      "Ом",
-      "Ватт"
+      "Свинец",
+      "Ртуть",
+      "Олово",
+      "Алюминий"
     ],
     "answerIndex": 1
   },
   {
+    "id": 41,
+    "difficulty": "easy",
+    "category": "general",
+    "question": "Как называют доктора для животных?",
+    "options": [
+      "Хирург",
+      "Ветеринар",
+      "Педиатр",
+      "Окулист"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 42,
+    "difficulty": "insane",
+    "category": "science",
+    "question": "Какой кварк самый тяжелый?",
+    "options": [
+      "Top",
+      "Bottom",
+      "Charm",
+      "Strange"
+    ],
+    "answerIndex": 0
+  },
+  {
     "id": 43,
     "difficulty": "normal",
-    "category": "science",
-    "question": "Преобладающий газ атмосферы Земли?",
+    "category": "space",
+    "question": "Сколько планет в Солнечной системе (официально)?",
     "options": [
-      "Кислород",
-      "Азот",
-      "Аргон",
-      "CO2"
+      "7",
+      "8",
+      "9",
+      "10"
     ],
     "answerIndex": 1
   },
   {
     "id": 44,
-    "difficulty": "normal",
-    "category": "science",
-    "question": "Переход жидкости в газ называется…",
+    "difficulty": "hard",
+    "category": "history",
+    "question": "Династия Романовых началась с царя...",
     "options": [
-      "Плавление",
-      "Испарение",
-      "Конденсация",
-      "Кристаллизация"
+      "Михаил Федорович",
+      "Петр I",
+      "Иван IV",
+      "Алексей Михайлович"
     ],
-    "answerIndex": 1
+    "answerIndex": 0
   },
   {
     "id": 45,
-    "difficulty": "normal",
-    "category": "science",
-    "question": "Переход газа в жидкость называется…",
+    "difficulty": "insane",
+    "category": "movies",
+    "question": "Какой фильм Хичкока снят одним (кажущимся) дублем?",
     "options": [
-      "Диффузия",
-      "Конденсация",
-      "Испарение",
-      "Кипение"
+      "Психо",
+      "Веревка",
+      "Птицы",
+      "Головокружение"
     ],
     "answerIndex": 1
   },
   {
     "id": 46,
-    "difficulty": "normal",
-    "category": "it",
-    "question": "Что такое API?",
+    "difficulty": "easy",
+    "category": "games",
+    "question": "Какого цвета Пакман?",
     "options": [
-      "Интерфейс взаимодействия программ",
-      "Браузер",
-      "ОС",
-      "Формат картинки"
+      "Синий",
+      "Желтый",
+      "Красный",
+      "Зеленый"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 47,
-    "difficulty": "normal",
-    "category": "it",
-    "question": "Git — это…",
+    "difficulty": "easy",
+    "category": "movies",
+    "question": "Кто напарник Шрека?",
     "options": [
-      "Система контроля версий",
-      "СУБД",
-      "ОС",
-      "Фреймворк"
+      "Кот",
+      "Осел",
+      "Дракон",
+      "Лошадь"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 48,
-    "difficulty": "normal",
-    "category": "it",
-    "question": "DNS нужен для…",
+    "difficulty": "easy",
+    "category": "general",
+    "question": "Сколько лап у паука?",
     "options": [
-      "Шифрования",
-      "Преобразования домена в IP",
-      "Сжатия",
-      "Печати"
+      "6",
+      "8",
+      "4",
+      "10"
     ],
     "answerIndex": 1
   },
   {
     "id": 49,
-    "difficulty": "normal",
-    "category": "it",
-    "question": "HTTPS — это…",
+    "difficulty": "easy",
+    "category": "general",
+    "question": "Из чего делают изюм?",
     "options": [
-      "HTTP с шифрованием",
-      "FTP",
-      "SMTP",
-      "IP"
+      "Абрикос",
+      "Виноград",
+      "Слива",
+      "Персик"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 50,
-    "difficulty": "normal",
+    "difficulty": "easy",
     "category": "it",
-    "question": "JSON чаще используют как…",
+    "question": "Что такое 'мышка' у компьютера?",
     "options": [
-      "Формат обмена данными",
-      "Язык программирования",
-      "ОС",
-      "СУБД"
+      "Животное",
+      "Устройство ввода",
+      "Экран",
+      "Процессор"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 51,
     "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Канады?",
+    "category": "games",
+    "question": "Главный злодей в серии игр Sonic?",
     "options": [
-      "Торонто",
-      "Оттава",
-      "Ванкувер",
-      "Монреаль"
+      "Боузер",
+      "Доктор Эггман",
+      "Ганон",
+      "Сефирот"
     ],
     "answerIndex": 1
   },
   {
     "id": 52,
     "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Австралии?",
+    "category": "math",
+    "question": "Чему равно число Пи (округленно)?",
     "options": [
-      "Сидней",
-      "Мельбурн",
-      "Канберра",
-      "Перт"
+      "3.14",
+      "3.41",
+      "2.71",
+      "3.00"
     ],
-    "answerIndex": 2
+    "answerIndex": 0
   },
   {
     "id": 53,
     "difficulty": "normal",
     "category": "geography",
-    "question": "Столица Турции?",
+    "question": "На каком континенте находится Египет?",
     "options": [
-      "Стамбул",
-      "Анкара",
-      "Измир",
-      "Бурса"
+      "Азия",
+      "Африка",
+      "Южная Америка",
+      "Европа"
     ],
     "answerIndex": 1
   },
   {
     "id": 54,
     "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Египта?",
+    "category": "movies",
+    "question": "Кто сыграл Железного человека?",
     "options": [
-      "Каир",
-      "Александрия",
-      "Гиза",
-      "Луксор"
+      "Крис Эванс",
+      "Роберт Дауни мл.",
+      "Крис Хемсворт",
+      "Марк Руффало"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 55,
     "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Бразилии?",
+    "category": "it",
+    "question": "Что такое HTML?",
     "options": [
-      "Рио-де-Жанейро",
-      "Сан-Паулу",
-      "Бразилиа",
-      "Сальвадор"
+      "Язык программирования",
+      "Язык разметки",
+      "База данных",
+      "Протокол"
     ],
-    "answerIndex": 2
+    "answerIndex": 1
   },
   {
     "id": 56,
-    "difficulty": "normal",
-    "category": "history",
-    "question": "В каком году распался СССР?",
+    "difficulty": "hard",
+    "category": "science",
+    "question": "Самый легкий газ?",
     "options": [
-      "1989",
-      "1990",
-      "1991",
-      "1993"
+      "Кислород",
+      "Гелий",
+      "Водород",
+      "Азот"
     ],
     "answerIndex": 2
   },
   {
     "id": 57,
-    "difficulty": "normal",
+    "difficulty": "hard",
     "category": "history",
-    "question": "Колизей находится в городе…",
+    "question": "Кто открыл Америку в 1492 году?",
     "options": [
-      "Рим",
-      "Афины",
-      "Париж",
-      "Лондон"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 58,
-    "difficulty": "normal",
-    "category": "history",
-    "question": "Отечественная война 1812 года — против…",
-    "options": [
-      "Наполеона",
-      "Цезаря",
-      "Гитлера",
-      "Карла Великого"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 59,
-    "difficulty": "normal",
-    "category": "history",
-    "question": "Падение Берлинской стены (год)?",
-    "options": [
-      "1987",
-      "1988",
-      "1989",
-      "1990"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 60,
-    "difficulty": "normal",
-    "category": "history",
-    "question": "Первый человек на Луне?",
-    "options": [
-      "Юрий Гагарин",
-      "Нил Армстронг",
-      "Титов",
-      "Лайка"
+      "Васко да Гама",
+      "Христофор Колумб",
+      "Фернан Магеллан",
+      "Америго Веспуччи"
     ],
     "answerIndex": 1
   },
   {
-    "id": 61,
-    "difficulty": "normal",
-    "category": "culture",
-    "question": "Автор «Преступление и наказание»?",
+    "id": 58,
+    "difficulty": "hard",
+    "category": "art",
+    "question": "В каком стиле работал Сальвадор Дали?",
     "options": [
-      "Толстой",
-      "Достоевский",
-      "Чехов",
-      "Гоголь"
+      "Кубизм",
+      "Импрессионизм",
+      "Сюрреализм",
+      "Реализм"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": 59,
+    "difficulty": "hard",
+    "category": "games",
+    "question": "Студия, создавшая The Witcher и Cyberpunk 2077?",
+    "options": [
+      "Ubisoft",
+      "CD Projekt RED",
+      "Bethesda",
+      "Bioware"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 60,
+    "difficulty": "hard",
+    "category": "space",
+    "question": "Какая галактика ближайшая к Млечному Пути?",
+    "options": [
+      "Туманность Андромеды",
+      "Треугольник",
+      "Сомбреро",
+      "Водоворот"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": 61,
+    "difficulty": "insane",
+    "category": "it",
+    "question": "Кто создал Linux?",
+    "options": [
+      "Стив Джобс",
+      "Линус Торвальдс",
+      "Билл Гейтс",
+      "Ричард Столлман"
     ],
     "answerIndex": 1
   },
   {
     "id": 62,
-    "difficulty": "normal",
-    "category": "culture",
-    "question": "Автор «Евгений Онегин»?",
+    "difficulty": "insane",
+    "category": "science",
+    "question": "Энтропия изолированной системы никогда не...",
     "options": [
-      "Пушкин",
-      "Гоголь",
-      "Булгаков",
-      "Достоевский"
+      "Увеличивается",
+      "Уменьшается",
+      "Остается постоянной",
+      "Исчезает"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 63,
-    "difficulty": "normal",
-    "category": "culture",
-    "question": "Кто написал «Мёртвые души»?",
+    "difficulty": "insane",
+    "category": "music",
+    "question": "Какая опера написана Моцартом?",
     "options": [
-      "Гоголь",
-      "Толстой",
-      "Пушкин",
-      "Чехов"
+      "Кармен",
+      "Волшебная флейта",
+      "Аида",
+      "Травиата"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 64,
-    "difficulty": "normal",
-    "category": "movies",
-    "question": "Фильм про кольцо и Средиземье?",
+    "difficulty": "insane",
+    "category": "history",
+    "question": "В каком году пал Константинополь?",
     "options": [
-      "Властелин колец",
-      "Матрица",
-      "Аватар",
-      "Титаник"
+      "1204",
+      "1380",
+      "1453",
+      "1517"
     ],
-    "answerIndex": 0
+    "answerIndex": 2
   },
   {
     "id": 65,
-    "difficulty": "normal",
+    "difficulty": "insane",
     "category": "movies",
-    "question": "Фильм «Матрица» относится к жанру ближе всего:",
+    "question": "Кто самый молодой обладатель 'Оскара' за лучшую мужскую роль?",
     "options": [
-      "Фэнтези",
-      "Научная фантастика",
-      "Документальный",
-      "Мюзикл"
+      "Леонардо ДиКаприо",
+      "Эдриан Броуди",
+      "Николас Кейдж",
+      "Тимоти Шаламе"
     ],
     "answerIndex": 1
   },
   {
     "id": 66,
-    "difficulty": "normal",
-    "category": "music",
-    "question": "Темп в музыке измеряют в…",
+    "difficulty": "easy",
+    "category": "general",
+    "question": "Что ест панда?",
     "options": [
-      "FPS",
-      "BPM",
-      "dpi",
-      "Hz"
+      "Мясо",
+      "Бамбук",
+      "Рыбу",
+      "Фрукты"
     ],
     "answerIndex": 1
   },
   {
     "id": 67,
     "difficulty": "normal",
-    "category": "music",
-    "question": "Как называется музыкальная запись без слов?",
+    "category": "it",
+    "question": "Какая компания создала Windows?",
     "options": [
-      "Стих",
-      "Инструментал",
-      "Комикс",
-      "Сценарий"
+      "Apple",
+      "Microsoft",
+      "Google",
+      "IBM"
     ],
     "answerIndex": 1
   },
   {
     "id": 68,
-    "difficulty": "normal",
-    "category": "sport",
-    "question": "Фигура, ходящая буквой «Г» в шахматах?",
+    "difficulty": "hard",
+    "category": "music",
+    "question": "Самый низкий мужской певческий голос?",
     "options": [
-      "Слон",
-      "Конь",
-      "Ладья",
-      "Ферзь"
+      "Тенор",
+      "Баритон",
+      "Бас",
+      "Альт"
     ],
-    "answerIndex": 1
+    "answerIndex": 2
   },
   {
     "id": 69,
-    "difficulty": "normal",
-    "category": "sport",
-    "question": "Сколько колец на олимпийском флаге?",
+    "difficulty": "insane",
+    "category": "space",
+    "question": "Какое расстояние от Земли до Солнца (а.е.)?",
     "options": [
-      "4",
-      "5",
-      "6",
-      "7"
+      "0.5 а.е.",
+      "1 а.е.",
+      "1.5 а.е.",
+      "2 а.е."
     ],
     "answerIndex": 1
   },
   {
     "id": 70,
-    "difficulty": "normal",
-    "category": "general",
-    "question": "Сколько градусов в прямом угле?",
+    "difficulty": "insane",
+    "category": "games",
+    "question": "Читерский код на здоровье в GTA: San Andreas?",
     "options": [
-      "45",
-      "90",
-      "180",
-      "360"
+      "HESOYAM",
+      "BAGUVIX",
+      "AEZAKMI",
+      "UZUMYMW"
     ],
-    "answerIndex": 1
+    "answerIndex": 0
   },
   {
     "id": 71,
     "difficulty": "normal",
-    "category": "language",
-    "question": "Как называется алфавит русского языка?",
+    "category": "art",
+    "question": "У какого художника отрезано ухо?",
     "options": [
-      "Латиница",
-      "Кириллица",
-      "Греческий",
-      "Руны"
+      "Пикассо",
+      "Ван Гог",
+      "Мане",
+      "Дали"
     ],
     "answerIndex": 1
   },
   {
     "id": 72,
-    "difficulty": "normal",
-    "category": "language",
-    "question": "Сколько букв в английском алфавите?",
+    "difficulty": "hard",
+    "category": "games",
+    "question": "В каком году вышла первая PlayStation?",
     "options": [
-      "24",
-      "25",
-      "26",
-      "27"
+      "1992",
+      "1994",
+      "1996",
+      "1998"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 73,
+    "difficulty": "easy",
+    "category": "movies",
+    "question": "Как зовут робота из 'Звездных войн', похожего на бочку?",
+    "options": [
+      "C-3PO",
+      "R2-D2",
+      "BB-8",
+      "K-2SO"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": 74,
+    "difficulty": "insane",
+    "category": "general",
+    "question": "Какая страна имеет больше всего часовых поясов (включая заморские территории)?",
+    "options": [
+      "Россия",
+      "США",
+      "Франция",
+      "Великобритания"
     ],
     "answerIndex": 2
   },
   {
-    "id": 73,
-    "difficulty": "normal",
-    "category": "it",
-    "question": "Что делает команда git commit?",
-    "options": [
-      "Сохраняет снимок изменений",
-      "Удаляет ветку",
-      "Скачивает репозиторий",
-      "Проверяет память"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 74,
-    "difficulty": "normal",
-    "category": "it",
-    "question": "Что делает команда git clone?",
-    "options": [
-      "Копирует удалённый репозиторий",
-      "Создаёт коммит",
-      "Удаляет файл",
-      "Переименовывает ветку"
-    ],
-    "answerIndex": 0
-  },
-  {
     "id": 75,
-    "difficulty": "normal",
-    "category": "science",
-    "question": "Что такое ДНК?",
+    "difficulty": "hard",
+    "category": "math",
+    "question": "Сумма углов треугольника?",
     "options": [
-      "Белок",
-      "Носитель генетической информации",
-      "Витамин",
-      "Минерал"
+      "90",
+      "180",
+      "360",
+      "270"
     ],
     "answerIndex": 1
   },
@@ -978,844 +978,64 @@
     "id": 76,
     "difficulty": "normal",
     "category": "geography",
-    "question": "Столица Польши?",
+    "question": "Самая длинная река в мире?",
     "options": [
-      "Краков",
-      "Варшава",
-      "Гданьск",
-      "Вроцлав"
+      "Нил",
+      "Амазонка",
+      "Янцзы",
+      "Миссисипи"
     ],
     "answerIndex": 1
   },
   {
     "id": 77,
-    "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Финляндии?",
+    "difficulty": "insane",
+    "category": "it",
+    "question": "Какая ошибка HTTP означает 'I'm a teapot'?",
     "options": [
-      "Турку",
-      "Хельсинки",
-      "Тампере",
-      "Оулу"
+      "404",
+      "500",
+      "418",
+      "403"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": 78,
+    "difficulty": "easy",
+    "category": "music",
+    "question": "Король поп-музыки?",
+    "options": [
+      "Элвис Пресли",
+      "Майкл Джексон",
+      "Принс",
+      "Джастин Тимберлейк"
     ],
     "answerIndex": 1
   },
   {
-    "id": 78,
-    "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Норвегии?",
-    "options": [
-      "Осло",
-      "Берген",
-      "Тронхейм",
-      "Ставангер"
-    ],
-    "answerIndex": 0
-  },
-  {
     "id": 79,
-    "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Австрии?",
+    "difficulty": "hard",
+    "category": "space",
+    "question": "Первая женщина-космонавт?",
     "options": [
-      "Вена",
-      "Грац",
-      "Зальцбург",
-      "Инсбрук"
+      "Салли Райд",
+      "Валентина Терешкова",
+      "Светлана Савицкая",
+      "Мэй Джемисон"
     ],
-    "answerIndex": 0
+    "answerIndex": 1
   },
   {
     "id": 80,
     "difficulty": "normal",
-    "category": "geography",
-    "question": "Столица Греции?",
+    "category": "games",
+    "question": "Псст... Знаешь, что такое 'пасхалка'?",
     "options": [
-      "Салоники",
-      "Афины",
-      "Патры",
-      "Ираклион"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 81,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "FIFO структура данных — это…",
-    "options": [
-      "Стек",
-      "Очередь",
-      "Множество",
-      "Дерево"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 82,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "LIFO структура данных — это…",
-    "options": [
-      "Очередь",
-      "Стек",
-      "Граф",
-      "Таблица"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 83,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "Big-O бинарного поиска:",
-    "options": [
-      "O(n)",
-      "O(log n)",
-      "O(n^2)",
-      "O(1)"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 84,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "Что такое транзакция в БД?",
-    "options": [
-      "Индекс",
-      "Группа операций как единое целое",
-      "Кэш",
-      "Триггер"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 85,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "Что такое deadlock?",
-    "options": [
-      "Ошибка компиляции",
-      "Взаимная блокировка",
-      "Кэш",
-      "Резервная копия"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 86,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "CPU расшифровывается как…",
-    "options": [
-      "Central Processing Unit",
-      "Core Power Unit",
-      "Central Print Unit",
-      "Computer Print Unit"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 87,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "CORS — это…",
-    "options": [
-      "Кэширование",
-      "Политика доступа браузера",
-      "Шифрование",
-      "Сжатие"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 88,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "ORM — это…",
-    "options": [
-      "Протокол",
-      "Прослойка объект↔таблица",
-      "Шифр",
-      "Формат видео"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 89,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "Что обычно описывает OpenAPI?",
-    "options": [
-      "REST API контракт",
-      "CSS стили",
-      "Формат изображения",
-      "Скрипт ОС"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 90,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "CI/CD — это…",
-    "options": [
-      "Автоматизация сборки/деплоя",
-      "Шифрование",
-      "Сжатие",
-      "Рендеринг"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 91,
-    "difficulty": "hard",
-    "category": "science",
-    "question": "Что измеряется в омах?",
-    "options": [
-      "Сопротивление",
-      "Сила тока",
-      "Напряжение",
-      "Мощность"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 92,
-    "difficulty": "hard",
-    "category": "science",
-    "question": "Что измеряется в ваттах?",
-    "options": [
-      "Мощность",
-      "Сопротивление",
-      "Сила тока",
-      "Температура"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 93,
-    "difficulty": "hard",
-    "category": "science",
-    "question": "Сколько хромосом у человека (соматическая клетка)?",
-    "options": [
-      "23",
-      "46",
-      "44",
-      "48"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 94,
-    "difficulty": "hard",
-    "category": "science",
-    "question": "DNA/ДНК — это…",
-    "options": [
-      "Белок",
-      "Носитель генетической информации",
-      "Витамин",
-      "Фермент"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 95,
-    "difficulty": "hard",
-    "category": "science",
-    "question": "Какая реакция идёт при горении?",
-    "options": [
-      "Окисление",
-      "Кристаллизация",
-      "Конденсация",
-      "Диффузия"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 96,
-    "difficulty": "hard",
-    "category": "geography",
-    "question": "Столица Швейцарии?",
-    "options": [
-      "Женева",
-      "Цюрих",
-      "Берн",
-      "Базель"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 97,
-    "difficulty": "hard",
-    "category": "geography",
-    "question": "Столица Нидерландов?",
-    "options": [
-      "Роттердам",
-      "Амстердам",
-      "Гаага",
-      "Утрехт"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 98,
-    "difficulty": "hard",
-    "category": "geography",
-    "question": "Столица Бельгии?",
-    "options": [
-      "Антверпен",
-      "Гент",
-      "Брюссель",
-      "Брюгге"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 99,
-    "difficulty": "hard",
-    "category": "geography",
-    "question": "Столица Швеции?",
-    "options": [
-      "Гётеборг",
-      "Стокгольм",
-      "Мальмё",
-      "Уппсала"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 100,
-    "difficulty": "hard",
-    "category": "geography",
-    "question": "Столица Норвегии?",
-    "options": [
-      "Осло",
-      "Берген",
-      "Тронхейм",
-      "Ставангер"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 101,
-    "difficulty": "hard",
-    "category": "history",
-    "question": "Какая война была в 1812 году в России?",
-    "options": [
-      "Отечественная",
-      "Крымская",
-      "Первая мировая",
-      "Гражданская"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 102,
-    "difficulty": "hard",
-    "category": "history",
-    "question": "Кто был первым человеком в космосе?",
-    "options": [
-      "Юрий Гагарин",
-      "Нил Армстронг",
-      "Алан Шепард",
-      "Титов"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 103,
-    "difficulty": "hard",
-    "category": "history",
-    "question": "В каком году распался СССР?",
-    "options": [
-      "1989",
-      "1990",
-      "1991",
-      "1993"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 104,
-    "difficulty": "hard",
-    "category": "history",
-    "question": "Падение Берлинской стены (год)?",
-    "options": [
-      "1987",
-      "1988",
-      "1989",
-      "1990"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 105,
-    "difficulty": "hard",
-    "category": "history",
-    "question": "Где находится Колизей?",
-    "options": [
-      "Рим",
-      "Афины",
-      "Париж",
-      "Стамбул"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 106,
-    "difficulty": "hard",
-    "category": "culture",
-    "question": "Автор «Мастер и Маргарита»?",
-    "options": [
-      "Булгаков",
-      "Толстой",
-      "Пушкин",
-      "Достоевский"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 107,
-    "difficulty": "hard",
-    "category": "culture",
-    "question": "Автор «Герой нашего времени»?",
-    "options": [
-      "Лермонтов",
-      "Пушкин",
-      "Гоголь",
-      "Чехов"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 108,
-    "difficulty": "hard",
-    "category": "culture",
-    "question": "Автор «Ревизор»?",
-    "options": [
-      "Гоголь",
-      "Чехов",
-      "Толстой",
-      "Пушкин"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 109,
-    "difficulty": "hard",
-    "category": "movies",
-    "question": "Кино: «Интерстеллар» ближе всего к жанру:",
-    "options": [
-      "Документальный",
-      "Научная фантастика",
-      "Комедия",
-      "Драма"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 110,
-    "difficulty": "hard",
-    "category": "music",
-    "question": "Что означает BPM?",
-    "options": [
-      "Beats Per Minute",
-      "Bits Per Memory",
-      "Bytes Per Monitor",
-      "Beats Per Meter"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 111,
-    "difficulty": "hard",
-    "category": "language",
-    "question": "Какая из языковых семей относится к русскому языку?",
-    "options": [
-      "Романская",
-      "Славянская",
-      "Тюркская",
-      "Семитская"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 112,
-    "difficulty": "hard",
-    "category": "language",
-    "question": "В английском алфавите букв:",
-    "options": [
-      "24",
-      "25",
-      "26",
-      "27"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 113,
-    "difficulty": "hard",
-    "category": "general",
-    "question": "Какая часть речи отвечает на вопрос «что делать?»",
-    "options": [
-      "Существительное",
-      "Глагол",
-      "Прилагательное",
-      "Наречие"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 114,
-    "difficulty": "hard",
-    "category": "general",
-    "question": "Какая единица измеряет электрическое сопротивление?",
-    "options": [
-      "Ом",
-      "Вольт",
-      "Ампер",
-      "Ватт"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 115,
-    "difficulty": "hard",
-    "category": "general",
-    "question": "Что такое «параллель» на глобусе?",
-    "options": [
-      "Линия широты",
-      "Линия долготы",
-      "Река",
-      "Граница"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 116,
-    "difficulty": "hard",
-    "category": "sport",
-    "question": "В шахматах ничья может быть при…",
-    "options": [
-      "Мат",
-      "Пат",
-      "Шах",
-      "Рокировка"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 117,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "HTTP метод для удаления ресурса:",
-    "options": [
-      "GET",
-      "POST",
-      "DELETE",
-      "PUT"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 118,
-    "difficulty": "hard",
-    "category": "it",
-    "question": "HTTP метод для получения данных:",
-    "options": [
-      "GET",
-      "POST",
-      "PATCH",
-      "DELETE"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 119,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "Структура «дерево» относится к…",
-    "options": [
-      "Линейным структурам",
-      "Иерархическим структурам",
-      "Только к массивам",
-      "Только к строкам"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 120,
-    "difficulty": "hard",
-    "category": "logic",
-    "question": "В алгоритмах «стек» работает по принципу…",
-    "options": [
-      "FIFO",
-      "LIFO",
-      "Случайно",
-      "По времени"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 121,
-    "difficulty": "insane",
-    "category": "it",
-    "question": "Какой протокол работает поверх TCP и обеспечивает шифрование в браузере?",
-    "options": [
-      "TLS",
-      "UDP",
-      "ICMP",
-      "ARP"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 122,
-    "difficulty": "insane",
-    "category": "it",
-    "question": "Что такое SQL-инъекция?",
-    "options": [
-      "Вид индекса",
-      "Атака через ввод в запрос",
-      "Шифрование БД",
-      "Сжатие данных"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 123,
-    "difficulty": "insane",
-    "category": "it",
-    "question": "Что означает ACID в транзакциях?",
-    "options": [
-      "Набор свойств транзакций",
-      "Алгоритм сортировки",
-      "Протокол сети",
-      "Формат файла"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 124,
-    "difficulty": "insane",
-    "category": "it",
-    "question": "Какой уровень OSI отвечает за маршрутизацию?",
-    "options": [
-      "Канальный",
-      "Сетевой",
-      "Транспортный",
-      "Прикладной"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 125,
-    "difficulty": "insane",
-    "category": "it",
-    "question": "Что такое idempotency в HTTP запросах?",
-    "options": [
-      "Запрос всегда шифруется",
-      "Повтор не меняет результат",
-      "Запрос всегда быстрее",
-      "Запрос без тела"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 126,
-    "difficulty": "insane",
-    "category": "logic",
-    "question": "Какая структура данных используется в DFS (обычно)?",
-    "options": [
-      "Очередь",
-      "Стек",
-      "Куча",
-      "Хэш-таблица"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 127,
-    "difficulty": "insane",
-    "category": "logic",
-    "question": "Какая структура данных используется в BFS (обычно)?",
-    "options": [
-      "Очередь",
-      "Стек",
-      "Дерево",
-      "Множество"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 128,
-    "difficulty": "insane",
-    "category": "logic",
-    "question": "Сложность сортировки quicksort в худшем случае:",
-    "options": [
-      "O(n)",
-      "O(n log n)",
-      "O(n^2)",
-      "O(log n)"
-    ],
-    "answerIndex": 2
-  },
-  {
-    "id": 129,
-    "difficulty": "insane",
-    "category": "logic",
-    "question": "Сложность поиска в сбалансированном BST:",
-    "options": [
-      "O(1)",
-      "O(log n)",
-      "O(n)",
-      "O(n log n)"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 130,
-    "difficulty": "insane",
-    "category": "logic",
-    "question": "Что такое race condition?",
-    "options": [
-      "Гонка потоков за общий ресурс",
-      "Ошибка синтаксиса",
-      "Сжатие данных",
-      "Алгоритм поиска"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 131,
-    "difficulty": "insane",
-    "category": "db",
-    "question": "Зачем нужен индекс в БД?",
-    "options": [
-      "Для шифрования",
-      "Для ускорения поиска",
-      "Для хранения файлов",
-      "Для генерации UUID"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 132,
-    "difficulty": "insane",
-    "category": "db",
-    "question": "Что такое нормализация БД?",
-    "options": [
-      "Упорядочивание таблиц для уменьшения избыточности",
-      "Сжатие данных",
-      "Шифрование",
-      "Удаление индексов"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 133,
-    "difficulty": "insane",
-    "category": "db",
-    "question": "LEFT JOIN возвращает:",
-    "options": [
-      "Только совпавшие строки",
-      "Все строки слева + совпадения справа",
-      "Все строки справа + совпадения слева",
-      "Декартово произведение"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 134,
-    "difficulty": "insane",
-    "category": "db",
-    "question": "Что такое deadlock в БД?",
-    "options": [
-      "Взаимная блокировка транзакций",
-      "Очередь запросов",
-      "Индекс",
-      "Кэш"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 135,
-    "difficulty": "insane",
-    "category": "db",
-    "question": "Изоляция транзакций REPEATABLE READ гарантирует:",
-    "options": [
-      "Нет грязных чтений",
-      "Нет неповторяемых чтений",
-      "Нет фантомов",
-      "Только atomicity"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 136,
-    "difficulty": "insane",
-    "category": "security",
-    "question": "Что делает bcrypt/argon2?",
-    "options": [
-      "Шифрует канал",
-      "Хэширует пароль с солью",
-      "Сжимает пароль",
-      "Ускоряет вход"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 137,
-    "difficulty": "insane",
-    "category": "security",
-    "question": "JWT обычно состоит из:",
-    "options": [
-      "2 частей",
-      "3 частей",
-      "4 частей",
-      "5 частей"
-    ],
-    "answerIndex": 1
-  },
-  {
-    "id": 138,
-    "difficulty": "insane",
-    "category": "security",
-    "question": "Что такое XSS?",
-    "options": [
-      "Атака через внедрение скрипта",
-      "Атака на DNS",
-      "Шифрование БД",
-      "Ускорение страницы"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 139,
-    "difficulty": "insane",
-    "category": "security",
-    "question": "Что такое CSRF?",
-    "options": [
-      "Подмена запроса от имени пользователя",
-      "Внедрение скрипта",
-      "Сниффинг сети",
-      "Брутфорс"
-    ],
-    "answerIndex": 0
-  },
-  {
-    "id": 140,
-    "difficulty": "insane",
-    "category": "security",
-    "question": "Что такое CORS?",
-    "options": [
-      "Политика доступа браузера",
-      "Тип шифрования",
-      "Формат БД",
-      "Алгоритм сортировки"
+      "Секрет разработчиков",
+      "Ошибка игры",
+      "Вирус",
+      "Чит-код"
     ],
     "answerIndex": 0
   }

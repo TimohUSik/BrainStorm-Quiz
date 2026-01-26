@@ -18,25 +18,33 @@ const nicknameEl = document.getElementById("nickname");
 
 const startBtn = document.getElementById("start");
 const restartBtn = document.getElementById("restart");
+const leadersBtn = document.getElementById("leaders");
 const soundToggle = document.getElementById("soundToggle");
 
-const modal = document.getElementById("modal");
-const leadersBtn = document.getElementById("leaders");
-const closeModalBtn = document.getElementById("closeModal");
-const leadersBody = document.getElementById("leadersBody");
+// Settings Elements
+const settingsBtn = document.getElementById("settingsBtn");
+const settingsModal = document.getElementById("settingsModal");
+const closeSettingsBtn = document.getElementById("closeSettings");
+const saveSettingsBtn = document.getElementById("saveSettings");
+const categoriesGrid = document.getElementById("categoriesGrid");
+const modalDifficulty = document.getElementById("modalDifficulty");
 
-const confettiContainer = document.getElementById("confettiContainer");
-const starsContainer = document.getElementById("stars");
+// Leaderboard Elements
+const leaderModal = document.getElementById("modal");
+const closeLeaderBtn = document.getElementById("closeModal");
+const leadersBody = document.getElementById("leadersBody");
 
 // Game State
 let questions = [];
+let categories = [];
+let activeCategories = [];
 let pool = [];
 let current = 0;
 let score = 0;
-let correctCount = 0; // Track correct answers for stats
+let correctCount = 0;
 let secondsLeft = 15;
 let timer = null;
-let state = "idle"; // idle | playing | feedback | finished
+let state = "idle"; // idle, playing, answering, ended
 
 // Sound
 let soundEnabled = localStorage.getItem("soundEnabled") !== "false";
@@ -50,181 +58,209 @@ const DIFF = {
     insane: { time: 7, plus: 15, minus: 10, maxQuestions: 35 },
 };
 
-const DIFF_LABELS = {
-    easy: "Лёгкая",
-    normal: "Нормальная",
-    hard: "Сложная",
-    insane: "Невозможно"
-};
+// Sound Synthesis (Softer Tones)
+function playSound(type) {
+    if (!soundEnabled) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
 
-// ===== Initialize Stars =====
-function createStars() {
-    for (let i = 0; i < 100; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        star.style.left = Math.random() * 100 + "%";
-        star.style.top = Math.random() * 100 + "%";
-        star.style.animationDelay = Math.random() * 3 + "s";
-        star.style.width = star.style.height = Math.random() * 3 + 1 + "px";
-        starsContainer.appendChild(star);
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    const now = audioCtx.currentTime;
+
+    if (type === "click") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.exponentialRampToValueAtTime(200, now + 0.1);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+    } else if (type === "correct") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.setValueAtTime(600, now + 0.1);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+    } else if (type === "wrong") {
+        osc.type = "triangle"; // Softer than sawtooth
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+    } else if (type === "win") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.setValueAtTime(400, now + 0.2);
+        osc.frequency.setValueAtTime(500, now + 0.4);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.linearRampToValueAtTime(0, now + 0.6);
+        osc.start(now);
+        osc.stop(now + 0.6);
     }
 }
-createStars();
 
-// ===== Sound Effects =====
-function updateSoundButton() {
+// Stats & Buttons
+function updateSoundIcon() {
     soundToggle.textContent = soundEnabled ? "🔊" : "🔇";
     soundToggle.classList.toggle("active", soundEnabled);
 }
-updateSoundButton();
-
-function playSound(type) {
-    if (!soundEnabled) return;
-
-    const oscillator = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    oscillator.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-
-    if (type === "correct") {
-        oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime);
-        oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
-        oscillator.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
-        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-        oscillator.start(audioCtx.currentTime);
-        oscillator.stop(audioCtx.currentTime + 0.4);
-    } else if (type === "wrong") {
-        oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
-        oscillator.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
-        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-        oscillator.start(audioCtx.currentTime);
-        oscillator.stop(audioCtx.currentTime + 0.3);
-    } else if (type === "click") {
-        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
-        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
-        oscillator.start(audioCtx.currentTime);
-        oscillator.stop(audioCtx.currentTime + 0.05);
-    } else if (type === "start") {
-        oscillator.frequency.setValueAtTime(392, audioCtx.currentTime);
-        oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime + 0.1);
-        oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.2);
-        gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-        oscillator.start(audioCtx.currentTime);
-        oscillator.stop(audioCtx.currentTime + 0.4);
-    }
-}
+updateSoundIcon();
 
 soundToggle.onclick = () => {
     soundEnabled = !soundEnabled;
     localStorage.setItem("soundEnabled", soundEnabled);
-    updateSoundButton();
-    if (soundEnabled) {
-        audioCtx.resume();
-        playSound("click");
-    }
+    updateSoundIcon();
+    playSound("click");
 };
 
-// ===== Confetti =====
-function createConfetti(count = 50) {
-    const colors = ["#00ff87", "#7b2ff7", "#00d4ff", "#ff2d92", "#ffe66d"];
+// Categories Logic
+const CATEGORY_NAMES = {
+    "art": "Искусство",
+    "games": "Игры",
+    "general": "Общее",
+    "geography": "География",
+    "history": "История",
+    "it": "IT",
+    "math": "Математика",
+    "movies": "Кино",
+    "music": "Музыка",
+    "science": "Наука",
+    "space": "Космос"
+};
 
-    for (let i = 0; i < count; i++) {
-        const confetti = document.createElement("div");
-        confetti.className = "confetti";
-        confetti.style.left = Math.random() * 100 + "%";
-        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.animationDelay = Math.random() * 0.5 + "s";
-        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-        confettiContainer.appendChild(confetti);
-
-        setTimeout(() => confetti.remove(), 3500);
-    }
-}
-
-// ===== Circular Timer =====
-function updateTimerRing(percent) {
-    const circumference = 283; // 2 * PI * 45
-    const offset = circumference * (1 - percent);
-    timerProgress.style.strokeDashoffset = offset;
-
-    // Color based on time
-    if (percent > 0.5) {
-        timerProgress.style.stroke = "#00ff87";
-    } else if (percent > 0.25) {
-        timerProgress.style.stroke = "#ffe66d";
-    } else {
-        timerProgress.style.stroke = "#ff4d6d";
-    }
-}
-
-// ===== Leaderboard =====
-function loadLeaders() {
-    try { return JSON.parse(localStorage.getItem("brainstorm_leaders") || "[]"); }
-    catch { return []; }
-}
-
-function saveLeaders(list) {
-    localStorage.setItem("brainstorm_leaders", JSON.stringify(list));
-}
-
-function addLeader(nick, diff, points) {
-    const list = loadLeaders();
-    list.push({ nick, diff, points, at: Date.now() });
-    list.sort((a, b) => b.points - a.points);
-    saveLeaders(list.slice(0, 20));
-}
-
-// ===== Game History for Stats =====
-function saveGameHistory(diff, correct, total, points) {
+async function loadCategories() {
     try {
-        const history = JSON.parse(localStorage.getItem("brainstorm_history") || "[]");
-        history.push({
-            date: Date.now(),
-            difficulty: diff,
-            correct: correct,
-            total: total,
-            score: points
-        });
-        // Keep last 100 games
-        localStorage.setItem("brainstorm_history", JSON.stringify(history.slice(-100)));
+        const r = await fetch("/api/categories");
+        categories = await r.json();
+        activeCategories = [...categories];
+        renderThemeButtons(); // Themes first
+        renderCategoryButtons(); // Then categories
     } catch (e) {
-        console.error("Failed to save game history:", e);
+        console.error("Failed to load categories", e);
     }
 }
 
-function escapeHtml(s) {
-    return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-function renderLeaders() {
-    const list = loadLeaders();
-    leadersBody.innerHTML = "";
-    list.forEach((x, i) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-      <td>${i + 1}</td>
-      <td>${escapeHtml(x.nick)}</td>
-      <td>${escapeHtml(DIFF_LABELS[x.diff] || x.diff)}</td>
-      <td><b>${x.points}</b></td>
-      <td>${new Date(x.at).toLocaleDateString()} ${new Date(x.at).toLocaleTimeString().slice(0, 5)}</td>
-    `;
-        leadersBody.appendChild(tr);
+// Categories UI
+function renderCategoryButtons() {
+    categoriesGrid.innerHTML = "";
+    categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn active";
+        btn.textContent = CATEGORY_NAMES[cat] || cat; // Use translation
+        btn.dataset.cat = cat;
+        btn.onclick = () => {
+            btn.classList.toggle("active");
+            playSound("click");
+        };
+        categoriesGrid.appendChild(btn);
     });
 }
 
-leadersBtn.onclick = () => { playSound("click"); renderLeaders(); modal.classList.add("open"); };
-closeModalBtn.onclick = () => { playSound("click"); modal.classList.remove("open"); };
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+// Themes Logic
+const themes = [
+    { id: 'aurora', name: '🌌 Аврора' },
+    { id: 'light', name: '☀️ Светлая' },
+    { id: 'dark', name: '🌙 Тёмная' },
+    { id: 'neon', name: '👾 Неон' }
+];
 
-// ===== Questions =====
+let currentTheme = localStorage.getItem('theme') || 'aurora';
+
+function applyTheme(themeId) {
+    document.body.className = '';
+    if (themeId !== 'aurora') document.body.classList.add(`theme-${themeId}`);
+    localStorage.setItem('theme', themeId);
+    currentTheme = themeId;
+}
+
+function renderThemeButtons() {
+    // Avoid duplicates if re-rendering
+    if (document.getElementById('theme-settings-section')) return;
+
+    const themeSection = document.createElement('div');
+    themeSection.className = 'settings-section';
+    themeSection.id = 'theme-settings-section';
+
+    const label = document.createElement('div');
+    label.className = 'settings-label';
+    label.textContent = 'Тема оформления';
+
+    const grid = document.createElement('div');
+    grid.className = 'categories-grid';
+
+    themes.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = `cat-btn ${currentTheme === t.id ? 'active' : ''}`;
+        btn.textContent = t.name;
+        btn.onclick = () => {
+            applyTheme(t.id);
+            // Refresh buttons
+            Array.from(grid.children).forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            playSound('click');
+        };
+        grid.appendChild(btn);
+    });
+
+    themeSection.appendChild(label);
+    themeSection.appendChild(grid);
+
+    // Insert BEFORE the categories section
+    const catSection = document.getElementById('categoriesGrid').parentElement;
+    catSection.parentElement.insertBefore(themeSection, catSection);
+}
+
+// Initial Theme Apply
+applyTheme(currentTheme);
+
+// Settings Modal Logic
+settingsBtn.onclick = () => {
+    playSound("click");
+    modalDifficulty.value = difficultyEl.value;
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+        const cat = btn.dataset.cat;
+        btn.classList.toggle("active", activeCategories.includes(cat));
+    });
+    settingsModal.classList.add("open");
+};
+
+closeSettingsBtn.onclick = () => settingsModal.classList.remove("open");
+
+saveSettingsBtn.onclick = () => {
+    playSound("click");
+    difficultyEl.value = modalDifficulty.value;
+    const selected = [];
+    document.querySelectorAll(".cat-btn.active").forEach(btn => {
+        selected.push(btn.dataset.cat);
+    });
+
+    if (selected.length === 0) {
+        alert("Выберите хотя бы одну тему!");
+        return;
+    }
+
+    activeCategories = selected;
+    settingsModal.classList.remove("open");
+    restartGame();
+};
+
+// Data Logic
 async function loadQuestionsFromServer() {
-    const r = await fetch(API);
-    const list = await r.json();
-    return Array.isArray(list) ? list : [];
+    try {
+        const r = await fetch(API);
+        const list = await r.json();
+        return Array.isArray(list) ? list : [];
+    } catch (e) {
+        console.warn("Server invalid", e);
+        return [];
+    }
 }
 
 function shuffle(arr) {
@@ -239,7 +275,13 @@ function shuffle(arr) {
 function buildGamePool() {
     const diff = difficultyEl.value;
     const cfg = DIFF[diff];
-    const filtered = questions.filter(q => (q.difficulty || "normal") === diff);
+
+    const filtered = questions.filter(q => {
+        const matchDiff = (q.difficulty || "normal") === diff;
+        const matchCat = activeCategories.includes(q.category);
+        return matchDiff && matchCat;
+    });
+
     pool = shuffle(filtered).slice(0, cfg.maxQuestions);
     totalEl.textContent = pool.length;
     updateProgress();
@@ -248,201 +290,295 @@ function buildGamePool() {
 function updateProgress() {
     const percent = pool.length > 0 ? (current / pool.length) * 100 : 0;
     progressBar.style.width = `${percent}%`;
+    idxEl.textContent = current + 1;
 }
 
-// ===== Render Options =====
-function renderOptions(q) {
-    optionsGrid.innerHTML = "";
+// Game Flow
+function startGame() {
+    if (pool.length === 0) {
+        questionText.textContent = "Нет вопросов с такими настройками!";
+        return;
+    }
+    state = "playing";
+    current = 0;
+    score = 0;
+    correctCount = 0;
+    scoreEl.textContent = 0;
+    questionCard.classList.remove("slide-in");
+    renderQuestion();
+}
 
-    q.options.forEach((opt, i) => {
+function renderQuestion() {
+    if (current >= pool.length) {
+        endGame();
+        return;
+    }
+    state = "playing"; // Unlock clicks
+
+    const q = pool[current];
+    questionText.textContent = q.question;
+
+    // Animate
+    questionCard.classList.remove("slide-in");
+    void questionCard.offsetWidth;
+    questionCard.classList.add("slide-in");
+
+    // Shuffle options for display
+    const opts = q.options.map((text, i) => ({
+        text,
+        isCorrect: i === q.answerIndex
+    }));
+    const shuffledOpts = shuffle(opts);
+
+    // Render options
+    optionsGrid.innerHTML = "";
+    shuffledOpts.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
         btn.innerHTML = `
-      <span class="option-badge">${i + 1}</span>
-      <span>${escapeHtml(opt)}</span>
-    `;
-        btn.onclick = () => onPick(i);
+            <span class="option-badge">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt.text}</span>
+        `;
+        if (opt.isCorrect) btn.dataset.correct = "true";
+        btn.onclick = () => checkAnswer(opt.isCorrect, btn);
         optionsGrid.appendChild(btn);
     });
-}
 
-function disableOptions() {
-    document.querySelectorAll(".option-btn").forEach(btn => btn.disabled = true);
-}
-
-function markOption(index, className) {
-    const btns = document.querySelectorAll(".option-btn");
-    if (btns[index]) btns[index].classList.add(className);
-}
-
-// ===== Game Flow =====
-function startGame() {
-    playSound("start");
-    audioCtx.resume();
-
-    score = 0;
-    current = 0;
-    correctCount = 0;
-    state = "playing";
-
-    buildGamePool();
-    if (!pool.length) {
-        state = "idle";
-        questionText.textContent = "Нет вопросов этой сложности 😔";
-        optionsGrid.innerHTML = "";
-        return;
-    }
-    nextQuestion();
-}
-
-function restartGame() {
-    stopTimer();
-    state = "idle";
-    score = 0;
-    current = 0;
-
-    const cfg = DIFF[difficultyEl.value];
-    secondsLeft = cfg.time;
-
-    scoreEl.textContent = score;
-    timeEl.textContent = secondsLeft;
-    idxEl.textContent = 0;
-    totalEl.textContent = 0;
-    progressBar.style.width = "0%";
-    updateTimerRing(1);
-
-    questionText.textContent = "Нажми 🚀 Старт чтобы начать!";
-    optionsGrid.innerHTML = "";
-    feedbackEl.className = "feedback";
-    feedbackEl.textContent = "";
-}
-
-function nextQuestion() {
-    if (current >= pool.length) { finish(); return; }
-
-    const cfg = DIFF[difficultyEl.value];
-    secondsLeft = cfg.time;
-    timeEl.textContent = secondsLeft;
-    updateTimerRing(1);
-
-    idxEl.textContent = current + 1;
-    scoreEl.textContent = score;
     updateProgress();
-
-    const q = pool[current];
-
-    // Animate question
-    questionCard.classList.remove("slide-in");
-    void questionCard.offsetWidth; // Force reflow
-    questionCard.classList.add("slide-in");
-
-    questionText.textContent = q.question.replace(/\s*\(#\d+\)\s*$/, "").trim();
-    renderOptions(q);
-
-    feedbackEl.className = "feedback";
-    feedbackEl.textContent = "";
-
-    state = "playing";
     startTimer();
 }
 
-function finish() {
-    stopTimer();
-    state = "finished";
-
-    const nick = (nicknameEl.value || "Player").trim().slice(0, 20);
-    const diff = difficultyEl.value;
-
-    addLeader(nick, diff, score);
-    saveGameHistory(diff, correctCount, pool.length, score);
-    createConfetti(80);
-
-    questionText.textContent = `🎉 Игра окончена! Очки: ${score}`;
-    optionsGrid.innerHTML = "";
-
-    feedbackEl.className = "feedback show correct";
-    feedbackEl.textContent = "Отличная игра!";
-
-    setTimeout(() => {
-        renderLeaders();
-        modal.classList.add("open");
-    }, 2000);
-}
-
-// ===== Timer =====
 function startTimer() {
-    stopTimer();
-    const cfg = DIFF[difficultyEl.value];
+    clearInterval(timer);
+    const diff = difficultyEl.value;
+    const cfg = DIFF[diff];
+    secondsLeft = cfg.time;
+    updateTimerUI();
 
     timer = setInterval(() => {
-        secondsLeft -= 1;
-        timeEl.textContent = secondsLeft;
-        updateTimerRing(secondsLeft / cfg.time);
-
+        secondsLeft--;
+        updateTimerUI();
         if (secondsLeft <= 0) {
-            stopTimer();
-
-            score = score - cfg.minus;
-            scoreEl.textContent = score;
-
-            disableOptions();
-            markOption(pool[current].answerIndex, "show-correct");
-
-            playSound("wrong");
-            showFeedback(false, `⏰ Время вышло! -${cfg.minus}`);
+            clearInterval(timer);
+            onTimeout();
         }
     }, 1000);
 }
 
-function stopTimer() {
-    if (timer) clearInterval(timer);
-    timer = null;
+function updateTimerUI() {
+    timeEl.textContent = secondsLeft;
+    const diff = difficultyEl.value;
+    const total = DIFF[diff].time;
+    const offset = 283 - (secondsLeft / total) * 283;
+    timerProgress.style.strokeDashoffset = offset;
 }
 
-function showFeedback(correct, text) {
-    state = "feedback";
-    feedbackEl.textContent = text;
-    feedbackEl.className = `feedback show ${correct ? "correct" : "wrong"}`;
+function checkAnswer(isCorrect, btnElement) {
+    if (state !== "playing") return; // Debounce!
+    state = "answering"; // Lock clicks
+    clearInterval(timer);
 
-    setTimeout(() => {
-        current += 1;
-        nextQuestion();
-    }, 1200);
-}
+    const diff = difficultyEl.value;
+    const cfg = DIFF[diff];
 
-function onPick(index) {
-    if (state !== "playing") return;
-    stopTimer();
-    playSound("click");
-    disableOptions();
-
-    const q = pool[current];
-    const correct = index === q.answerIndex;
-    const cfg = DIFF[difficultyEl.value];
-
-    if (correct) {
+    if (isCorrect) {
         score += cfg.plus;
-        correctCount += 1;
-        markOption(index, "correct");
+        correctCount++;
         playSound("correct");
-        createConfetti(20);
+        showFeedback("Верно!", "correct");
+        btnElement.style.borderColor = "var(--success)";
+        btnElement.style.boxShadow = "var(--glow-green)";
     } else {
-        score = score - cfg.minus;
-        markOption(index, "wrong");
-        markOption(q.answerIndex, "show-correct");
+        score = Math.max(0, score - cfg.minus);
         playSound("wrong");
+        showFeedback("Ошибка!", "wrong");
+        btnElement.style.borderColor = "var(--danger)";
+
+        // Find and highlight correct answer
+        const correctBtn = optionsGrid.querySelector('[data-correct="true"]');
+        if (correctBtn) {
+            correctBtn.style.borderColor = "var(--success)";
+            correctBtn.style.boxShadow = "var(--glow-green)";
+        }
     }
 
+    // Since we didn't add data attribute above, let's fix it for the next render:
+    // (See renderQuestion below - wait, I am writing the file now. I should fix renderQuestion content in this WRITE call)
+
     scoreEl.textContent = score;
-    showFeedback(correct, correct ? `✅ Верно! +${cfg.plus}` : `❌ Неверно! -${cfg.minus}`);
+
+    setTimeout(() => {
+        current++;
+        renderQuestion();
+    }, 1000);
 }
 
-// ===== Event Listeners =====
-startBtn.onclick = () => startGame();
-restartBtn.onclick = () => { playSound("click"); restartGame(); };
+function onTimeout() {
+    if (state !== "playing") return;
+    state = "answering";
+    playSound("wrong");
+    showFeedback("Время вышло!", "wrong");
 
-// ===== Init =====
+    const correctBtn = optionsGrid.querySelector('[data-correct="true"]');
+    if (correctBtn) {
+        correctBtn.style.borderColor = "var(--success)";
+        correctBtn.style.boxShadow = "var(--glow-green)";
+    }
+
+    setTimeout(() => {
+        current++;
+        renderQuestion();
+    }, 1500);
+}
+
+function showFeedback(msg, type) {
+    feedbackEl.textContent = msg;
+    feedbackEl.className = `feedback show ${type}`;
+    setTimeout(() => {
+        feedbackEl.className = "feedback";
+    }, 1000);
+}
+
+function endGame() {
+    state = "ended";
+    clearInterval(timer);
+    playSound("win");
+    questionText.textContent = `Игра окончена! Счёт: ${score}`;
+    optionsGrid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align:center;">
+             <p>Правильных ответов: ${correctCount} из ${pool.length}</p>
+             <button class="btn primary" onclick="restartGame()" style="margin-top:20px;">Сыграть ещё</button>
+        </div>
+    `;
+    saveResult();
+    confettiRain();
+}
+
+function saveResult() {
+    const nick = nicknameEl.value || "Anonymous";
+    const date = new Date().toISOString(); // Use ISO for better sorting/parsing
+
+    // 1. Save to Leaderboard (Top 10)
+    const leaderboard = JSON.parse(localStorage.getItem("quiz_history") || "[]");
+    leaderboard.push({
+        nick,
+        score,
+        date: new Date().toLocaleDateString(),
+        difficulty: difficultyEl.value
+    });
+    leaderboard.sort((a, b) => b.score - a.score);
+    localStorage.setItem("quiz_history", JSON.stringify(leaderboard.slice(0, 10)));
+
+    // 2. Save to Full Stats History (Local + Server)
+    const statsHistory = JSON.parse(localStorage.getItem("brainstorm_history") || "[]");
+    const newEntry = {
+        nick,
+        score,
+        date,
+        difficulty: difficultyEl.value,
+        correct: correctCount,
+        total: pool.length
+    };
+    statsHistory.push(newEntry);
+    localStorage.setItem("brainstorm_history", JSON.stringify(statsHistory));
+
+    // Sync with Server
+    fetch("/api/history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newEntry)
+    }).catch(e => console.error("Failed to sync history:", e));
+}
+
+function restartGame() {
+    playSound("click");
+    buildGamePool();
+    startGame();
+}
+
+// Leaderboard
+startBtn.onclick = restartGame;
+restartBtn.onclick = restartGame;
+
+const stopBtn = document.getElementById("stopBtn");
+if (stopBtn) {
+    stopBtn.onclick = () => {
+        playSound("click");
+        clearInterval(timer);
+        state = "idle";
+        current = 0;
+        score = 0;
+        // Reset UI
+        questionCard.classList.remove("slide-in");
+        questionText.textContent = "Нажми 🚀 Старт чтобы начать!";
+        optionsGrid.innerHTML = "";
+        progressBar.style.width = "0%";
+        timeEl.textContent = "0";
+        idxEl.textContent = "0";
+        timerProgress.style.strokeDashoffset = 283;
+    };
+}
+
+leadersBtn.onclick = async () => {
+    playSound("click");
+
+    let history = [];
+    try {
+        const r = await fetch('/api/history'); // Use global history
+        history = await r.json();
+    } catch (e) {
+        console.error("Failed to load global history", e);
+        history = JSON.parse(localStorage.getItem("quiz_history") || "[]");
+    }
+
+    // Sort by score (desc)
+    history.sort((a, b) => (b.score || 0) - (a.score || 0));
+    const top10 = history.slice(0, 10);
+
+    leadersBody.innerHTML = top10.map((res, i) => `
+        <tr>
+            <td>${i + 1}</td>
+            <td>${res.nick || res.nickname || 'Anon'}</td>
+            <td>${res.difficulty || "-"}</td>
+            <td>${res.score}</td>
+            <td>${new Date(res.date).toLocaleDateString()}</td>
+        </tr>
+    `).join("");
+    leaderModal.classList.add("open");
+};
+
+closeLeaderBtn.onclick = () => leaderModal.classList.remove("open");
+
+// Confetti
+function confettiRain() {
+    const container = document.getElementById("confettiContainer");
+    if (!container) return;
+
+    for (let i = 0; i < 50; i++) {
+        const el = document.createElement("div");
+        el.style.position = "absolute";
+        el.style.left = Math.random() * 100 + "%";
+        el.style.top = "-10px";
+        el.style.width = "10px";
+        el.style.height = "10px";
+        el.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        el.style.animation = `fall ${Math.random() * 3 + 2}s linear`;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+    }
+}
+
+// Init
 (async function init() {
     questions = await loadQuestionsFromServer().catch(() => []);
-    restartGame();
+    await loadCategories();
+    buildGamePool();
+    questionText.textContent = "Нажми 🚀 Старт чтобы начать!";
 })();
+
+const styleSheet = document.createElement("style");
+styleSheet.innerText = `
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}`;
+document.head.appendChild(styleSheet);

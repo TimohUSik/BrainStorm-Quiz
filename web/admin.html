@@ -4,7 +4,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>⚡ BrainStorm Admin</title>
+    <title>BrainStorm Admin</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="admin.css" />
 </head>
 
@@ -25,6 +26,7 @@
                 <div class="subtitle">Управление вопросами викторины</div>
             </div>
             <div class="header-right">
+                <a href="/" class="btn ghost" style="text-decoration: none; margin-right: 12px;">⬅️ Назад в игру</a>
                 <span class="pill" id="authBadge">🔒 Не авторизован</span>
                 <button class="btn danger" id="logoutBtn" type="button">Выйти</button>
             </div>
@@ -163,6 +165,7 @@
 
                 <div class="login-actions">
                     <button class="btn primary" id="loginBtn" type="button">🚀 Войти</button>
+                    <a href="/" class="btn" style="text-decoration: none;">❌ Отмена</a>
                     <div class="login-status" id="loginStatus"></div>
                 </div>
             </div>

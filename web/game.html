@@ -9,7 +9,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="description"
         content="BrainStorm - интеллектуальная викторина с красивым Aurora-дизайном. Проверь свои знания!" />
-    <title>⚡ BrainStorm - Викторина</title>
+    <title>BrainStorm</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a1a' width='100' height='100' rx='20'/><text x='50' y='65' font-size='50' text-anchor='middle'>⚡</text></svg>" />
@@ -49,8 +50,10 @@
 
                 <button id="start" class="btn primary" type="button">🚀 Старт</button>
                 <button id="restart" class="btn" type="button">🔄 Рестарт</button>
+                <button id="stopBtn" class="btn" type="button" title="Выйти/Сменить настройки">⏹️ Стоп</button>
                 <button id="leaders" class="btn" type="button">🏆 Лидеры</button>
                 <a href="stats.html" class="btn" title="Статистика">📊</a>
+                <button id="settingsBtn" class="btn settings-btn" title="Настройки тем">⚙️ Темы</button>
                 <button id="soundToggle" class="sound-toggle active" type="button" title="Звук">🔊</button>
             </div>
         </header>
@@ -90,6 +93,38 @@
         <!-- Progress Bar -->
         <div class="progress-container">
             <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-card settings-card">
+            <div class="modal-header">
+                <div class="modal-title">⚙️ Настройки игры</div>
+                <button id="closeSettings" class="btn-close">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">Сложность</div>
+                <div class="diff-selector">
+                    <!-- Moved difficulty select here or keep sync with main UI -->
+                    <select id="modalDifficulty" class="select full-width">
+                        <option value="easy">🟢 Лёгкая</option>
+                        <option value="normal" selected>🔵 Нормальная</option>
+                        <option value="hard">🟠 Сложная</option>
+                        <option value="insane">🔴 Невозможно</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-label">Темы вопросов</div>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Buttons will be injected here -->
+                </div>
+            </div>
+
+            <button id="saveSettings" class="btn primary full-width">Сохранить и Играть</button>
         </div>
     </div>
 
